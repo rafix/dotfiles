@@ -14,7 +14,7 @@
           },
           "to": [
             {
-              "shell_command": "open -a 'Ghostty'"
+              "shell_command": "open -a 'Rex Beta'"
             }
           ]
         },

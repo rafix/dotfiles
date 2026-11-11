@@ -14,8 +14,8 @@ launch_app() {
     echo "Launching $app_name..."
 
     case "$app_name" in
-        "terminal"|"ghostty")
-            open -a "Ghostty"
+        "terminal"|"rex")
+            open -a "Rex Beta"
             ;;
         "browser"|"brave"|"chrome")
             open -a "$BROWSER_APP"

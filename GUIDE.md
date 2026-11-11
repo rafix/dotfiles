@@ -311,7 +311,7 @@ BROWSER_MODS='left_command,left_option'  # cmd+opt+b
 
 **🚀 Application Shortcuts** (Quick Launch)
 ```
-Cmd+Alt+T    → Open Ghostty (Terminal)
+Cmd+Alt+T    → Open Rex (Terminal)
 Cmd+Alt+B    → Open Browser  (work: Chrome; personal default: Shift+Cmd+Alt+B → Brave)
 Cmd+Alt+C    → Open Cursor
 Cmd+Alt+F    → Open Finder
