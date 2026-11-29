@@ -50,7 +50,7 @@ launch_app() {
             open -a "Telegram"
             ;;
         "chatgpt")
-            open "https://chat.openai.com"
+            open -a "ChatGPT"
             ;;
         "lightroom")
             open -a "Adobe Lightroom Classic"

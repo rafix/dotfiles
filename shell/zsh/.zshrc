@@ -13,6 +13,9 @@ ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
 # Set degit as default tool for Zim modules
 zstyle ':zim:zmodule' use 'degit'
 
+# Completion paths (before Zim so completion module picks them up)
+fpath=(~/.grok/completions/zsh "$DOTFILES_PATH/shell/zsh/themes" "$DOTFILES_PATH/shell/zsh/completions" "$DOTLY_PATH/shell/zsh/themes" "$DOTLY_PATH/shell/zsh/completions" $fpath)
+
 # Start Zim
 source "$ZIM_HOME/init.zsh"
 
@@ -21,8 +24,6 @@ ZSH_AUTOSUGGEST_USE_ASYNC=true
 ZSH_HIGHLIGHT_MAXLENGTH=300
 
 source "$DOTFILES_PATH/shell/init.sh"
-
-fpath=("$DOTFILES_PATH/shell/zsh/themes" "$DOTFILES_PATH/shell/zsh/completions" "$DOTLY_PATH/shell/zsh/themes" "$DOTLY_PATH/shell/zsh/completions" $fpath)
 
 export STARSHIP_CONFIG="$DOTFILES_PATH/shell/starship/starship.toml"
 eval "$(starship init zsh)"
@@ -68,3 +69,12 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+# Prefer Cursor agent over Grok's `agent` symlink
+export PATH="$HOME/.local/bin:$PATH"
+# <<< grok installer <<<
+
+# Entire CLI shell completion (compinit is handled by zimfw/completion)
+command -v entire >/dev/null && source <(entire completion zsh)

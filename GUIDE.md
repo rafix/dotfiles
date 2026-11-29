@@ -321,7 +321,7 @@ Cmd+Alt+P    → Open Perplexity (AI Search)
 Cmd+Alt+W    → Open WhatsApp
 Cmd+Alt+M    → Open Messages
 Cmd+Alt+D    → Open Discord
-Cmd+Alt+G    → Open ChatGPT (web)
+Cmd+Alt+G    → Open ChatGPT
 Cmd+Alt+S    → Open Slack
 Cmd+Shift+Alt+T → Open Telegram
 Cmd+Shift+Alt+L → Open Adobe Lightroom Classic
