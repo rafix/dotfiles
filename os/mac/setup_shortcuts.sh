@@ -103,7 +103,7 @@ echo
 echo "🚀 App Shortcuts Setup Complete!"
 echo
 echo "📱 Available launch commands:"
-echo "   $SCRIPT_DIR/app_shortcuts.sh terminal    # Rex Beta"
+echo "   $SCRIPT_DIR/app_shortcuts.sh terminal    # Rex"
 echo "   $SCRIPT_DIR/app_shortcuts.sh browser     # Brave Browser"
 echo "   $SCRIPT_DIR/app_shortcuts.sh code        # Cursor"
 echo "   $SCRIPT_DIR/app_shortcuts.sh finder      # Finder"

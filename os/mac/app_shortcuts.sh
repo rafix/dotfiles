@@ -15,7 +15,7 @@ launch_app() {
 
     case "$app_name" in
         "terminal"|"rex")
-            open -a "Rex Beta"
+            open -a "Rex"
             ;;
         "browser"|"brave"|"chrome")
             open -a "$BROWSER_APP"
