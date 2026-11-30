@@ -22,3 +22,5 @@ Thumbs.db
 
 **/.claude/settings.local.json
 .tgrep/
+
+**/.claude/.cc-writes/
