@@ -1,0 +1,14 @@
+# Language servers and tools nvim uses. Missing ones are simply skipped.
+# tflint, uv, mise, shellcheck, fzf, ripgrep, cfn-lint are already installed.
+brew "terraform-ls"
+brew "vtsls"
+brew "basedpyright"
+brew "ruff"
+brew "bash-language-server"
+brew "yaml-language-server"
+brew "lua-language-server"
+brew "stylua"
+brew "shfmt"
+brew "prettier"
+brew "tree-sitter-cli"
+brew "fd"
