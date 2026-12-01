@@ -40,9 +40,18 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 vim.filetype.add({
-  extension = { tf = "terraform", tfvars = "terraform-vars", hcl = "hcl" },
-  pattern = { [".*/%.github/workflows/.*%.ya?ml"] = "yaml.ghactions" },
+  extension = { tf = "terraform", tfvars = "terraform-vars", hcl = "hcl", gotmpl = "gotmpl" },
+  pattern = {
+    [".*/%.github/workflows/.*%.ya?ml"] = "yaml.ghactions",
+    [".*/docker%-compose[^/]*%.ya?ml"] = "yaml.docker-compose",
+    [".*/compose%.ya?ml"] = "yaml.docker-compose",
+    [".*/%.gitlab%-ci%.ya?ml"] = "yaml.gitlab",
+    [".*/values[^/]*%.ya?ml"] = "yaml.helm-values",
+  },
 })
+
+-- No remote-plugin providers in use: skip their health warnings.
+for _, p in ipairs({ "node", "perl", "python3", "ruby" }) do vim.g["loaded_" .. p .. "_provider"] = 0 end
 
 local map = vim.keymap.set
 map("n", "<Esc>", "<cmd>nohlsearch<cr>")

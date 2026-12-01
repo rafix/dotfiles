@@ -12,3 +12,4 @@ brew "shfmt"
 brew "prettier"
 brew "tree-sitter-cli"
 brew "fd"
+brew "chafa" # image previews in fzf-lua

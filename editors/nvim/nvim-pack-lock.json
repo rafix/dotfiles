@@ -12,6 +12,10 @@
       "rev": "8ea60d7e3a4379bc1700231d4e5c8869175a6967",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
+    "mini.icons": {
+      "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
+      "src": "https://github.com/nvim-mini/mini.icons"
+    },
     "nvim-lspconfig": {
       "rev": "588dd9e8b239e67d5bbf91eaeb112d6d77c74ace",
       "src": "https://github.com/neovim/nvim-lspconfig"

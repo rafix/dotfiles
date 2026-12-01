@@ -1,12 +1,17 @@
 local gh = function(r) return "https://github.com/" .. r end
 
 vim.pack.add({
+  gh("nvim-mini/mini.icons"),
   gh("ibhagwan/fzf-lua"),
   gh("lewis6991/gitsigns.nvim"),
   gh("stevearc/conform.nvim"),
   gh("neovim/nvim-lspconfig"),
   { src = gh("nvim-treesitter/nvim-treesitter"), version = "main" },
 }, { confirm = false })
+
+-- Icons for fzf-lua and anything else that looks for nvim-web-devicons
+require("mini.icons").setup()
+MiniIcons.mock_nvim_web_devicons()
 
 -- Find (fzf + ripgrep are installed via brew)
 local fzf = require("fzf-lua")
