@@ -130,7 +130,7 @@ The `os/mac/brew/Brewfile` contains all managed packages:
 
 #### Terminal and Shell
 - **Terminal**: `tmux`, `zsh`
-- **Editor**: `neovim`
+- **Editor**: `neovim` (config in `editors/nvim`, see [`editors/nvim/CHEATSHEET.md`](editors/nvim/CHEATSHEET.md))
 - **Monitoring**: `hyperfine`
 
 #### Applications (Casks)

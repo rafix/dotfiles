@@ -33,6 +33,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
     m("gD", vim.lsp.buf.declaration, "Declaration")
     -- defaults already give: K hover, grr refs, gri impl, grn rename, gra code action, gO symbols
     local c = vim.lsp.get_client_by_id(a.data.client_id)
+    -- Built-in completion: popup appears as you type. <C-n>/<C-p> move, <C-y> accepts, <C-e> closes.
+    if c and c:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, c.id, a.buf, { autotrigger = true })
+      vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, { buffer = a.buf, desc = "Trigger completion" })
+    end
     if c and c:supports_method("textDocument/inlayHint") then vim.lsp.inlay_hint.enable(true, { bufnr = a.buf }) end
   end,
 })

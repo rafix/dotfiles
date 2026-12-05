@@ -2,6 +2,8 @@ local gh = function(r) return "https://github.com/" .. r end
 
 vim.pack.add({
   gh("nvim-mini/mini.icons"),
+  gh("nvim-mini/mini.clue"),
+  gh("stevearc/oil.nvim"),
   gh("ibhagwan/fzf-lua"),
   gh("lewis6991/gitsigns.nvim"),
   gh("stevearc/conform.nvim"),
@@ -12,6 +14,38 @@ vim.pack.add({
 -- Icons for fzf-lua and anything else that looks for nvim-web-devicons
 require("mini.icons").setup()
 MiniIcons.mock_nvim_web_devicons()
+
+-- Key hints: press <Space>, g, z, [, ], <C-w>, " or ' and wait to see what follows.
+local miniclue = require("mini.clue")
+miniclue.setup({
+  triggers = {
+    { mode = "n", keys = "<Leader>" }, { mode = "x", keys = "<Leader>" },
+    { mode = "n", keys = "g" }, { mode = "x", keys = "g" },
+    { mode = "n", keys = "z" }, { mode = "x", keys = "z" },
+    { mode = "n", keys = "[" }, { mode = "n", keys = "]" },
+    { mode = "n", keys = "<C-w>" },
+    { mode = "n", keys = "'" }, { mode = "n", keys = "`" },
+    { mode = "n", keys = '"' }, { mode = "x", keys = '"' },
+    { mode = "i", keys = "<C-r>" }, { mode = "c", keys = "<C-r>" },
+    { mode = "i", keys = "<C-x>" },
+  },
+  clues = {
+    { mode = "n", keys = "<Leader>f", desc = "+Find" },
+    { mode = "n", keys = "<Leader>h", desc = "+Git hunk" },
+    { mode = "n", keys = "<Leader>y", desc = "+Yank" },
+    miniclue.gen_clues.builtin_completion(),
+    miniclue.gen_clues.g(),
+    miniclue.gen_clues.marks(),
+    miniclue.gen_clues.registers(),
+    miniclue.gen_clues.windows(),
+    miniclue.gen_clues.z(),
+  },
+  window = { delay = 300 },
+})
+
+-- Files: "-" opens the current file's directory as an editable buffer (rename/delete by editing text, :w to apply).
+require("oil").setup({ view_options = { show_hidden = true } })
+vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
 
 -- Find (fzf + ripgrep are installed via brew)
 local fzf = require("fzf-lua")
@@ -48,12 +82,16 @@ require("conform").setup({
     terraform = { "terraform_fmt" }, ["terraform-vars"] = { "terraform_fmt" }, hcl = { "terraform_fmt" },
     lua = { "stylua" },
     python = { "ruff_fix", "ruff_format" },
+    go = { "goimports", "gofumpt" },
     sh = { "shfmt" }, bash = { "shfmt" },
     javascript = { "prettier" }, typescript = { "prettier" }, typescriptreact = { "prettier" },
     json = { "prettier" }, jsonc = { "prettier" }, markdown = { "prettier" },
     -- yaml is left alone on purpose: gitops/CloudFormation diffs stay minimal.
   },
-  format_on_save = { timeout_ms = 1500, lsp_format = "fallback" },
+  format_on_save = function()
+    if vim.g.disable_autoformat then return end
+    return { timeout_ms = 1500, lsp_format = "fallback" }
+  end,
 })
 vim.api.nvim_create_user_command("FormatToggle", function()
   vim.g.disable_autoformat = not vim.g.disable_autoformat
