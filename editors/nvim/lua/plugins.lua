@@ -4,6 +4,7 @@ vim.pack.add({
   gh("nvim-mini/mini.icons"),
   gh("nvim-mini/mini.clue"),
   gh("stevearc/oil.nvim"),
+  gh("MeanderingProgrammer/render-markdown.nvim"),
   gh("ibhagwan/fzf-lua"),
   gh("lewis6991/gitsigns.nvim"),
   gh("stevearc/conform.nvim"),
@@ -46,6 +47,10 @@ miniclue.setup({
 -- Files: "-" opens the current file's directory as an editable buffer (rename/delete by editing text, :w to apply).
 require("oil").setup({ view_options = { show_hidden = true } })
 vim.keymap.set("n", "-", "<cmd>Oil<cr>", { desc = "Open parent directory" })
+
+-- Markdown: render headings, tables, code blocks in the buffer; raw text shows on the cursor line.
+require("render-markdown").setup({ completions = { lsp = { enabled = true } } })
+vim.keymap.set("n", "<leader>m", "<cmd>RenderMarkdown toggle<cr>", { desc = "Toggle markdown render" })
 
 -- Find (fzf + ripgrep are installed via brew)
 local fzf = require("fzf-lua")

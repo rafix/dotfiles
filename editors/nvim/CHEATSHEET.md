@@ -146,6 +146,7 @@ Handy for reviewing what an agent just changed: open the file, `]h` through the 
 | `Space w` | write file |
 | `Space y` | yank to system clipboard (clipboard is shared anyway) |
 | `Space yp` | copy `path:line` (Visual: `path:start-end`) to paste into an agent |
+| `Space m` | toggle markdown rendering (on by default in `.md` files) |
 | `Esc` | clear search highlight |
 
 Files changed on disk (by an agent) reload automatically.
