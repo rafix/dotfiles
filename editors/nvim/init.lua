@@ -11,7 +11,8 @@ o.splitright, o.splitbelow = true, true
 o.undofile, o.swapfile = true, false
 o.updatetime, o.timeoutlen = 250, 400
 o.expandtab, o.shiftwidth, o.tabstop = true, 2, 2
-o.termguicolors, o.mouse, o.confirm = true, "a", true
+-- termguicolors off: use the terminal's 16 ANSI colors, so nvim follows the Rex theme.
+o.termguicolors, o.mouse, o.confirm = false, "a", true
 o.inccommand, o.completeopt = "split", "menu,menuone,noselect,fuzzy"
 o.list = true
 vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
