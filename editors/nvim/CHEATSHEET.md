@@ -82,19 +82,52 @@ Popup appears as you type in LSP buffers.
 
 ## 5. Find (fzf-lua)
 
+### Files by name
+
 | Keys | Action |
 |------|--------|
-| `Space Space` | files |
-| `Space /` | grep project |
-| `Space fw` | grep word under cursor / selection |
+| `Space Space` | all project files (respects `.gitignore`) |
+| `Space fo` | recently opened files |
 | `Space fb` | open buffers |
-| `Space fo` | recent files |
-| `Space fs` | symbols in file |
-| `Space fd` | workspace diagnostics |
 | `Space fg` | git changed files |
-| `Space fr` | resume last picker |
 
-Inside a picker: type to filter, `Ctrl-j`/`Ctrl-k` move, `Enter` open, `Ctrl-v` / `Ctrl-s` open in vertical / horizontal split, `Esc` close.
+Matching is fuzzy: `usrctl` finds `user_controller.go`. Refine with:
+`'word` exact · `^src` starts with · `.go$` ends with · `!test` exclude · combine with spaces: `.go$ !_test handler`.
+
+### Content
+
+| Keys | Action |
+|------|--------|
+| `Space /` | live grep the whole project (ripgrep, regex: `func \w+Handler`) |
+| `Space fw` | grep word under cursor (Visual: the selection) |
+| `Space fs` | symbols in current file (LSP) |
+| `Space fd` | workspace diagnostics |
+| `/text` | search current file (`n` / `N` next / prev, `*` word under cursor) |
+
+Limit `Space /` to some files with ` -- ` + a glob: `TODO -- *.go`.
+
+### Inside any picker
+
+| Keys | Action |
+|------|--------|
+| `Ctrl-j` / `Ctrl-k` | move down / up |
+| `Enter` | open |
+| `Ctrl-v` / `Ctrl-s` | open in vertical / horizontal split |
+| `Tab` | select multiple |
+| `Alt-a` | select / unselect all |
+| `Alt-q` | send selected to the quickfix list |
+| `Shift-↓` / `Shift-↑` | scroll preview |
+| `F1` | show all picker keys |
+| `Esc` | close |
+| `Space fr` | reopen the last picker where you left it |
+
+### Replace across the project
+
+1. `Space /` and type the text.
+2. `Alt-a` then `Alt-q` to send every match to the quickfix list.
+3. `:cdo s/old/new/g | update` replaces in each match and saves.
+
+Step through matches instead with `:cnext` / `:cprev` (`:copen` shows the list).
 
 ## 6. Files (oil.nvim)
 
