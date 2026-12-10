@@ -117,7 +117,7 @@ This dotfiles repository provides a complete development environment setup for m
 The `os/mac/brew/Brewfile` contains all managed packages:
 
 #### Core Development Tools
-- **Languages**: `python@3.13`, `go`, `deno`, `node` (via nvm)
+- **Languages**: `python@3.13`, `go`, `deno`; `node` is not in the Brewfile: it comes from mise (`mise use -g node@26`)
 - **Package Managers**: `pnpm`, `pyenv`, `uv`
 - **Version Control**: `gh` (GitHub CLI)
 - **Build Tools**: `make`, `pkgconf`
