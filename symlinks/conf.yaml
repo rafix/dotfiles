@@ -18,3 +18,4 @@
     ~/.zshrc: shell/zsh/.zshrc
     ~/.inputrc: shell/.inputrc
     ~/.config/nvim: editors/nvim
+    ~/.config/mise/config.toml: shell/mise/config.toml
