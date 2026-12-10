@@ -78,3 +78,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Entire CLI shell completion (compinit is handled by zimfw/completion)
 command -v entire >/dev/null && source <(entire completion zsh)
+
+# mise: put mise-managed tools (node, ...) on PATH
+eval "$(mise activate zsh)"
